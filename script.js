@@ -1,0 +1,11 @@
+const nav = document.querySelector('.nav');
+const toggle = document.querySelector('.menu-toggle');
+toggle.addEventListener('click', () => { const open = nav.classList.toggle('open'); toggle.setAttribute('aria-expanded', open); });
+document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }));
+const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(item => observer.observe(item));
+const modal = document.querySelector('.modal');
+document.querySelectorAll('.case-study').forEach(button => button.addEventListener('click', () => { modal.querySelector('h2').textContent = button.dataset.project; modal.showModal(); }));
+document.querySelector('.modal-close').addEventListener('click', () => modal.close());
+modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+document.querySelector('.contact-form').addEventListener('submit', event => { event.preventDefault(); event.currentTarget.querySelector('.form-note').textContent = 'Thanks — this demo form is ready to connect to your email service.'; event.currentTarget.reset(); });
